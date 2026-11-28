@@ -356,3 +356,27 @@ func TestMissingAudioRecoveryOnlyPaysForMetadataWhenPlayable(t *testing.T) {
 		t.Fatal(previous)
 	}
 }
+
+func TestFirstBroadcastDateFromEpisodeHeader(t *testing.T) {
+	for _, tc := range []struct{ subtitle, want string }{
+		{"Vendredi 27 novembre 2026 • première diffusion le Jeudi 5 mars 2026", "5 mars 2026"},
+		{"première diffusion le 1er août 2022", "1er août 2022"},
+		{"Mercredi 25 novembre 2026", ""},
+		{"", ""},
+	} {
+		c := client(func(r *http.Request) (*http.Response, error) {
+			if Endpoint(r) != "editorial" {
+				t.Fatalf("unexpected lookup %s", Endpoint(r))
+			}
+			body, err := json.Marshal(map[string]any{"id": archiveID, "header": map[string]any{"bottom": map[string]any{"titles": map[string]string{"subtitle": tc.subtitle}}}, "highlights": []any{}})
+			if err != nil {
+				t.Fatal(err)
+			}
+			return response(200, body), nil
+		})
+		ep := c.describe(t.Context(), Episode{ID: archiveID})
+		if ep.FirstBroadcastDate != tc.want {
+			t.Errorf("%q: got %q, want %q", tc.subtitle, ep.FirstBroadcastDate, tc.want)
+		}
+	}
+}

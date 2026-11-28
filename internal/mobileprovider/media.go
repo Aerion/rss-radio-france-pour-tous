@@ -5,6 +5,7 @@ import (
 	"errors"
 	"net/url"
 	"path"
+	"regexp"
 	"strings"
 	"time"
 )
@@ -145,6 +146,18 @@ func (c *Client) LookupEpisode(ctx context.Context, id string, previous Episode,
 	return c.describe(ctx, e), nil
 }
 
+// The app labels reruns in French in the episode header. A single display
+// date may differ from the release date and does not identify a first airing.
+var firstBroadcast = regexp.MustCompile(`(?i)(?:^|•) *première diffusion le +(?:(?:lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche) +)?((?:1er|[0-3]?[0-9]) +(?:janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre) +[0-9]{4})$`)
+
+func firstBroadcastDate(subtitle string) string {
+	subtitle = strings.Join(strings.Fields(subtitle), " ")
+	if match := firstBroadcast.FindStringSubmatch(subtitle); match != nil {
+		return strings.ToLower(match[1])
+	}
+	return ""
+}
+
 func (c *Client) describe(ctx context.Context, e Episode) Episode {
 	var l layout
 	err := c.get(ctx, "editorial", sapik+"layout/"+e.ID, &l)
@@ -153,6 +166,7 @@ func (c *Client) describe(ctx context.Context, e Episode) Episode {
 			err = c.bad(ctx, e.ID, "invalid expression layout")
 		} else {
 			e.Description = editorial(l)
+			e.FirstBroadcastDate = firstBroadcastDate(l.Header.Bottom.Titles.Subtitle)
 		}
 	}
 	e.DescriptionRetryAt = time.Time{}

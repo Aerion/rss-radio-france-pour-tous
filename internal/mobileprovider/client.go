@@ -31,6 +31,7 @@ type Episode struct {
 	URL, MIME, RecordingID                 string
 	Length, Duration                       int64
 	Published                              time.Time
+	FirstBroadcastDate                     string    `json:",omitempty"`
 	DescriptionRetryAt                     time.Time `json:",omitzero"`
 }
 
@@ -216,6 +217,7 @@ type highlight struct {
 type layout struct {
 	ID, Title, Type string
 	Header          struct {
+		Bottom        struct{ Titles struct{ Subtitle string } }
 		Image         struct{ ID string }
 		NavigationBar struct{ TrailingButtons []struct{ Action action } }
 	}

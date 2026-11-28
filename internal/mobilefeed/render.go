@@ -48,8 +48,11 @@ func makeItem(ep mobileprovider.Episode, guid string) item {
 	if u, err := url.Parse(guid); err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Host == "" {
 		it.GUID.PermaLink = "false"
 	}
+	if ep.FirstBroadcastDate != "" {
+		it.Description = "Première diffusion le " + ep.FirstBroadcastDate + "\n\n" + it.Description
+	}
 	var html bytes.Buffer
-	if goldmark.Convert([]byte(ep.Description), &html) == nil {
+	if goldmark.Convert([]byte(it.Description), &html) == nil {
 		it.Description = html.String()
 	}
 	if ep.Duration > 0 {
