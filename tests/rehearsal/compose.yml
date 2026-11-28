@@ -1,0 +1,32 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_PASSWORD: local-fixture
+      POSTGRES_USER: rss
+      POSTGRES_DB: rss
+    volumes:
+      - data:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1::5432"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "rss"]
+      interval: 1s
+      timeout: 3s
+      retries: 30
+  toolchain:
+    image: golang:1.26
+    working_dir: /work
+    command: ["sleep", "infinity"]
+    volumes:
+      - ../..:/work:ro
+    environment:
+      REHEARSAL_DATABASE_URL: postgres://rss:local-fixture@postgres/rss
+      RF_MIGRATION_TEST_DATABASE: postgres://rss:local-fixture@postgres/rss
+      REHEARSAL_PRIOR_SERVER: /tmp/prior-server
+      REHEARSAL_CANDIDATE_SERVER: /tmp/candidate-server
+    depends_on:
+      postgres:
+        condition: service_healthy
+volumes:
+  data:

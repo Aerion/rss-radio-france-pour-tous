@@ -3,6 +3,7 @@ package config
 
 import (
 	"fmt"
+	"math"
 	"os"
 	"strconv"
 	"time"
@@ -17,37 +18,13 @@ type Config struct {
 	// self-referencing links (RSS enclosures, pagination, search UI).
 	PublicBaseURL string
 
-	// RadioFranceAPIToken is the x-token header value required by the
-	// Radio France mobile API.
-	RadioFranceAPIToken string
-
 	// DatabaseURL is the Postgres connection string for the analytics
 	// request log.
 	DatabaseURL string
 
 	// FeedCacheTTL is how long a rendered feed page is served from the
-	// in-memory feed cache before a plain rebuild.
+	// PostgreSQL head page before a background refresh, before jitter.
 	FeedCacheTTL time.Duration
-
-	// FeedCacheSweepInterval is how often the feed cache's background
-	// sweep evicts expired entries.
-	FeedCacheSweepInterval time.Duration
-
-	// ManifestationCacheMaxAge bounds how long a cached manifestation URL
-	// is trusted when Radio France doesn't report its own expiration.
-	ManifestationCacheMaxAge time.Duration
-
-	// EnrichmentQueueSize is how many pending enrichment jobs the queue
-	// holds before new ones are dropped.
-	EnrichmentQueueSize int
-
-	// EnrichmentWorkers is the enrichment worker pool size - the dial that
-	// keeps upstream concurrency low regardless of request volume.
-	EnrichmentWorkers int
-
-	// EnrichmentJobTimeout bounds how long a single enrichment job's
-	// upstream call(s) may take.
-	EnrichmentJobTimeout time.Duration
 
 	// RadioFranceRateLimit caps outbound calls to the Radio France API, in
 	// requests per second, with no burst allowance.
@@ -57,11 +34,6 @@ type Config struct {
 // Load reads configuration from environment variables, applying defaults
 // where sensible and returning an error if a required variable is missing.
 func Load() (Config, error) {
-	token := os.Getenv("RADIOFRANCE_API_TOKEN")
-	if token == "" {
-		return Config{}, fmt.Errorf("RADIOFRANCE_API_TOKEN environment variable is required")
-	}
-
 	baseURL := os.Getenv("PUBLIC_BASE_URL")
 	if baseURL == "" {
 		return Config{}, fmt.Errorf("PUBLIC_BASE_URL environment variable is required")
@@ -81,43 +53,20 @@ func Load() (Config, error) {
 	if err != nil {
 		return Config{}, err
 	}
-	feedCacheSweepInterval, err := durationEnv("FEED_CACHE_SWEEP_INTERVAL", 5*time.Minute)
-	if err != nil {
-		return Config{}, err
-	}
-	manifestationCacheMaxAge, err := durationEnv("MANIFESTATION_CACHE_MAX_AGE", 30*24*time.Hour)
-	if err != nil {
-		return Config{}, err
-	}
-	enrichmentQueueSize, err := intEnv("ENRICHMENT_QUEUE_SIZE", 500)
-	if err != nil {
-		return Config{}, err
-	}
-	enrichmentWorkers, err := intEnv("ENRICHMENT_WORKERS", 2)
-	if err != nil {
-		return Config{}, err
-	}
-	enrichmentJobTimeout, err := durationEnv("ENRICHMENT_JOB_TIMEOUT", 15*time.Second)
-	if err != nil {
-		return Config{}, err
-	}
-	radioFranceRateLimit, err := floatEnv("RADIOFRANCE_API_RATE_LIMIT", 5)
+	radioFranceRateLimit, err := floatEnv("RADIOFRANCE_API_RATE_LIMIT", 10)
 	if err != nil {
 		return Config{}, err
 	}
 
+	if feedCacheTTL <= 0 || radioFranceRateLimit <= 0 || math.IsNaN(radioFranceRateLimit) || math.IsInf(radioFranceRateLimit, 0) {
+		return Config{}, fmt.Errorf("cache TTL and RF rate limit must be positive and finite")
+	}
 	return Config{
-		Port:                     port,
-		PublicBaseURL:            baseURL,
-		RadioFranceAPIToken:      token,
-		DatabaseURL:              databaseURL,
-		FeedCacheTTL:             feedCacheTTL,
-		FeedCacheSweepInterval:   feedCacheSweepInterval,
-		ManifestationCacheMaxAge: manifestationCacheMaxAge,
-		EnrichmentQueueSize:      enrichmentQueueSize,
-		EnrichmentWorkers:        enrichmentWorkers,
-		EnrichmentJobTimeout:     enrichmentJobTimeout,
-		RadioFranceRateLimit:     radioFranceRateLimit,
+		Port:                 port,
+		PublicBaseURL:        baseURL,
+		DatabaseURL:          databaseURL,
+		FeedCacheTTL:         feedCacheTTL,
+		RadioFranceRateLimit: radioFranceRateLimit,
 	}, nil
 }
 

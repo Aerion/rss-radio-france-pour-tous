@@ -8,14 +8,8 @@ services:
     environment:
       PORT: "8080"
       PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:?PUBLIC_BASE_URL must be set, see .env.example}
-      RADIOFRANCE_API_TOKEN: ${RADIOFRANCE_API_TOKEN:?RADIOFRANCE_API_TOKEN must be set, see .env.example}
       DATABASE_URL: postgres://rss:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set, see .env.example}@postgres:5432/rss?sslmode=disable
       FEED_CACHE_TTL: ${FEED_CACHE_TTL:-}
-      FEED_CACHE_SWEEP_INTERVAL: ${FEED_CACHE_SWEEP_INTERVAL:-}
-      MANIFESTATION_CACHE_MAX_AGE: ${MANIFESTATION_CACHE_MAX_AGE:-}
-      ENRICHMENT_QUEUE_SIZE: ${ENRICHMENT_QUEUE_SIZE:-}
-      ENRICHMENT_WORKERS: ${ENRICHMENT_WORKERS:-}
-      ENRICHMENT_JOB_TIMEOUT: ${ENRICHMENT_JOB_TIMEOUT:-}
       RADIOFRANCE_API_RATE_LIMIT: ${RADIOFRANCE_API_RATE_LIMIT:-}
     restart: unless-stopped
     depends_on:

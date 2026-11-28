@@ -162,3 +162,53 @@ func scrapeMetrics(t *testing.T, o *Observability) string {
 	o.Handler().ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/metrics", nil))
 	return rec.Body.String()
 }
+
+func TestCatalogueMetrics(t *testing.T) {
+	o := newTestObservability(t)
+	ctx := context.Background()
+	o.ObserveAttempt(ctx, "sapik", "list", http.StatusTooManyRequests, time.Second)
+	o.ObserveAttempt(ctx, "sapik", "list", 503, time.Second)
+	o.ObserveAttempt(ctx, "sapik", "list", 0, time.Second)
+	o.ObserveAttemptKind(ctx, "retry")
+	o.ObserveRefresh(ctx, "refresh", 7, time.Second)
+	o.ObserveDelivery(ctx, "fresh")
+	o.ObserveCatalogueEvent(ctx, "missing_audio_recovered", 2)
+	o.ObserveFeedAge(ctx, time.Minute)
+	o.ObservePendingAge(func() time.Duration { return 2 * time.Minute })
+	body := scrapeMetrics(t, o)
+	for _, line := range []string{
+		`upstream_attempts_total{endpoint="list",provider="sapik",status="5xx"} 1`,
+		`upstream_attempts_total{endpoint="list",provider="sapik",status="transport_error"} 1`,
+		`upstream_duration_seconds_count{endpoint="list",provider="sapik"} 3`,
+		`upstream_attempts_total{endpoint="list",provider="sapik",status="4xx"} 1`,
+		`upstream_special_attempts_total{kind="rate_limited"} 1`,
+		`upstream_special_attempts_total{kind="retry"} 1`,
+		`catalogue_refresh_calls_sum{mode="refresh",work="upstream"} 7`,
+		`catalogue_refresh_calls_count{mode="refresh",work="upstream"} 1`,
+		`catalogue_refresh_duration_seconds_sum{mode="refresh",work="upstream"} 1`,
+		`catalogue_deliveries_total{outcome="fresh"} 1`,
+		`catalogue_events_total{outcome="missing_audio_recovered"} 2`,
+		`catalogue_feed_age_seconds_sum 60`,
+		`enrichment_oldest_pending_seconds 120`,
+	} {
+		if !strings.Contains(body, line+"\n") {
+			t.Errorf("missing metric %s", line)
+		}
+	}
+}
+
+func TestSubscriptionHealthMetrics(t *testing.T) {
+	o := newTestObservability(t)
+	ctx := t.Context()
+	o.ObserveOldestSubscription(func(context.Context) (time.Duration, error) { return time.Minute, nil })
+	o.ObserveFirstPlayable(ctx, 3*time.Second)
+	o.ObserveFirstFeedReady(ctx, 10*time.Second)
+	o.ObserveAudioRecoveryInterval(ctx, time.Hour)
+	o.ObserveCatalogueEvent(ctx, "empty_preview", 2)
+	body := scrapeMetrics(t, o)
+	for _, line := range []string{"catalogue_first_playable_seconds_sum 3", "catalogue_first_feed_ready_seconds_sum 10", "catalogue_audio_recovery_interval_seconds_sum 3600", "catalogue_oldest_first_subscription_seconds 60", `catalogue_events_total{outcome="empty_preview"} 2`} {
+		if !strings.Contains(body, line+"\n") {
+			t.Error(line)
+		}
+	}
+}

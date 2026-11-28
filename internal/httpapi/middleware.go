@@ -1,6 +1,8 @@
 package httpapi
 
 import (
+	"context"
+	"errors"
 	"log/slog"
 	"net/http"
 )
@@ -25,6 +27,10 @@ func adapt(h handlerFunc) http.HandlerFunc {
 		}()
 
 		if err := h(w, r); err != nil {
+			if errors.Is(err, context.Canceled) && r.Context().Err() != nil {
+				w.WriteHeader(499)
+				return
+			}
 			slog.Error("error handling request", "error", err, "path", r.URL.Path)
 			http.Error(w, "Internal Server Error", http.StatusInternalServerError)
 		}

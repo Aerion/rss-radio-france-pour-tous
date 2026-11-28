@@ -395,24 +395,28 @@
         searchResults.forEach((searchResult) => {
           const card = document.createElement("div");
           card.className = "card";
-          const imgHTML = searchResult["imgUrl"]
-            ? `<img src="${searchResult["imgUrl"]}" alt="" loading="lazy" />`
-            : `<div class="no-img"></div>`;
-          // The RSS link is a real <a href> (not just a JS button) so a
-          // visitor can right-click -> "copy link address" as an
-          // alternative to the clipboard button.
           card.innerHTML = `
-            ${imgHTML}
             <div class="content">
-              <h3>${searchResult["title"]}</h3>
+              <h3></h3>
               <div class="actions">
-                <button class="copy-btn" type="button" data-rss="${searchResult["rssUrl"]}">${RSS_ICON}<span>Copier le flux RSS</span></button>
+                <button class="copy-btn" type="button">${RSS_ICON}<span>Copier le flux RSS</span></button>
                 <div class="secondary-links">
-                  <a href="${searchResult["rssUrl"]}" target="_blank" rel="noopener">Flux RSS ↗</a>
+                  <a target="_blank" rel="noopener">Flux RSS ↗</a>
                 </div>
               </div>
-            </div>
-          `;
+            </div>`;
+          const cover = document.createElement(searchResult.imgUrl ? "img" : "div");
+          if (searchResult.imgUrl) {
+            cover.src = searchResult.imgUrl;
+            cover.alt = "";
+            cover.loading = "lazy";
+          } else {
+            cover.className = "no-img";
+          }
+          card.prepend(cover);
+          card.querySelector("h3").textContent = searchResult.title;
+          card.querySelector("a").href = searchResult.rssUrl;
+          card.querySelector("button").dataset.rss = searchResult.rssUrl;
           grid.appendChild(card);
         });
         resultsContainer.replaceChildren(grid);

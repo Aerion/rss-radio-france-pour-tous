@@ -11,15 +11,14 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/jackc/pgx/v5/pgxpool"
-
 	"github.com/Aerion/rss-radio-france-pour-tous/internal/config"
-	"github.com/Aerion/rss-radio-france-pour-tous/internal/episodecache"
-	"github.com/Aerion/rss-radio-france-pour-tous/internal/feedcache"
 	"github.com/Aerion/rss-radio-france-pour-tous/internal/httpapi"
+	"github.com/Aerion/rss-radio-france-pour-tous/internal/mobilefeed"
+	"github.com/Aerion/rss-radio-france-pour-tous/internal/mobileprovider"
 	"github.com/Aerion/rss-radio-france-pour-tous/internal/observability"
-	"github.com/Aerion/rss-radio-france-pour-tous/internal/radiofrance"
+	"github.com/Aerion/rss-radio-france-pour-tous/internal/rfbudget"
 	"github.com/Aerion/rss-radio-france-pour-tous/internal/shows"
+	"github.com/jackc/pgx/v5/pgxpool"
 )
 
 const (
@@ -67,29 +66,23 @@ func run() error {
 
 	showRegistry := shows.NewRegistry(pool, showRegistryBufferSize, showRegistryWorkers)
 
-	client := radiofrance.NewClient(http.DefaultClient, cfg.RadioFranceAPIToken, obs, cfg.RadioFranceRateLimit)
-
-	enricher := episodecache.NewEnricher(cfg.EnrichmentQueueSize, cfg.EnrichmentJobTimeout, obs)
-	episodeCache := episodecache.NewResolver(episodecache.NewStore(pool), client, obs, enricher, cfg.ManifestationCacheMaxAge)
-	go enricher.Run(ctx, episodeCache, cfg.EnrichmentWorkers)
-
-	feedCache := feedcache.New(feedcache.NewStore(pool), cfg.FeedCacheTTL, obs)
-	go feedCache.Sweep(ctx, cfg.FeedCacheSweepInterval)
-
-	server := httpapi.NewServer(httpapi.ServerConfig{
-		API:                   client,
-		PublicBaseURL:         cfg.PublicBaseURL,
-		ManifestationResolver: episodeCache,
-		ImageResolver:         episodeCache,
-		DescriptionResolver:   episodeCache,
-		TitleResolver:         episodeCache,
-		AudioResolver:         episodeCache,
-		FeedCache:             feedCache,
-		EnrichmentStatus:      episodeCache,
-		ShowObserver:          obs,
-		ShowRegistry:          showRegistry,
+	budget := rfbudget.New(nil, obs, cfg.RadioFranceRateLimit, func(req *http.Request) (string, string) {
+		endpoint := mobileprovider.Endpoint(req)
+		switch endpoint {
+		case "aod", "download":
+			return "transistor", endpoint
+		default:
+			return "sapik", endpoint
+		}
 	})
-
+	budget.IsRetry = mobileprovider.IsRetry
+	provider := mobileprovider.New(&http.Client{Transport: budget, Timeout: 15 * time.Second})
+	provider.Observe = obs.ObserveCatalogueEvent
+	mobile := mobilefeed.New(ctx, pool, provider, cfg.PublicBaseURL, cfg.FeedCacheTTL, obs)
+	defer func() { stop(); mobile.Wait() }()
+	obs.ObserveMobileQueue(mobile.Queue)
+	obs.ObserveOldestSubscription(mobile.OldestFirstSubscription)
+	server := httpapi.Server{Search: provider, Feeds: mobile, ShowRegistry: showRegistry, PublicBaseURL: cfg.PublicBaseURL, OnDelivery: obs.ObserveDelivery}
 	mux := http.NewServeMux()
 	mux.Handle("/", server.Routes(obs))
 	mux.Handle("GET /metrics", obs.Handler())
@@ -101,7 +94,7 @@ func run() error {
 
 	serveErr := make(chan error, 1)
 	go func() {
-		slog.Info("listening", "addr", httpServer.Addr, "publicBaseURL", cfg.PublicBaseURL)
+		slog.Info("listening", "addr", httpServer.Addr, "publicBaseURL", cfg.PublicBaseURL, "qps", cfg.RadioFranceRateLimit)
 		serveErr <- httpServer.ListenAndServe()
 	}()
 
