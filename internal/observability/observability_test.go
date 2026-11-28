@@ -204,9 +204,10 @@ func TestSubscriptionHealthMetrics(t *testing.T) {
 	o.ObserveFirstPlayable(ctx, 3*time.Second)
 	o.ObserveFirstFeedReady(ctx, 10*time.Second)
 	o.ObserveAudioRecoveryInterval(ctx, time.Hour)
+	o.ObserveRSSBytes(ctx, 123)
 	o.ObserveCatalogueEvent(ctx, "empty_preview", 2)
 	body := scrapeMetrics(t, o)
-	for _, line := range []string{"catalogue_first_playable_seconds_sum 3", "catalogue_first_feed_ready_seconds_sum 10", "catalogue_audio_recovery_interval_seconds_sum 3600", "catalogue_oldest_first_subscription_seconds 60", `catalogue_events_total{outcome="empty_preview"} 2`} {
+	for _, line := range []string{"catalogue_first_playable_seconds_sum 3", "catalogue_first_feed_ready_seconds_sum 10", "catalogue_audio_recovery_interval_seconds_sum 3600", "catalogue_oldest_first_subscription_seconds 60", "rss_body_bytes_total 123", `catalogue_events_total{outcome="empty_preview"} 2`} {
 		if !strings.Contains(body, line+"\n") {
 			t.Error(line)
 		}

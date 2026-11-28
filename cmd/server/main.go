@@ -82,7 +82,7 @@ func run() error {
 	defer func() { stop(); mobile.Wait() }()
 	obs.ObserveMobileQueue(mobile.Queue)
 	obs.ObserveOldestSubscription(mobile.OldestFirstSubscription)
-	server := httpapi.Server{Search: provider, Feeds: mobile, ShowRegistry: showRegistry, PublicBaseURL: cfg.PublicBaseURL, OnDelivery: obs.ObserveDelivery}
+	server := httpapi.Server{Search: provider, Feeds: mobile, ShowRegistry: showRegistry, PublicBaseURL: cfg.PublicBaseURL, OnDelivery: obs.ObserveDelivery, OnRSSBytes: obs.ObserveRSSBytes}
 	mux := http.NewServeMux()
 	mux.Handle("/", server.Routes(obs))
 	mux.Handle("GET /metrics", obs.Handler())

@@ -1,13 +1,16 @@
 package httpapi
 
 import (
+	"crypto/sha256"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"github.com/google/uuid"
+	"io"
 	"log/slog"
 	"net/http"
 	"strconv"
+	"strings"
 
 	"github.com/Aerion/rss-radio-france-pour-tous/internal/mobilefeed"
 	"github.com/Aerion/rss-radio-france-pour-tous/internal/mobileprovider"
@@ -103,12 +106,57 @@ func (s *Server) handleRSS(w http.ResponseWriter, r *http.Request) error {
 	if s.ShowRegistry != nil {
 		s.ShowRegistry.Record(r.Context(), id, result.Title)
 	}
+	w.Header().Set("X-Feed-State", state)
 	if state == "building" {
 		slog.InfoContext(r.Context(), "serving feed preview", "show", id, "page", page)
 		w.Header().Set("Cache-Control", "no-store")
+	} else {
+		tag := fmt.Sprintf(`"%x"`, sha256.Sum256([]byte(result.Body)))
+		w.Header().Set("ETag", tag)
+		if matchesETag(r.Header.Values("If-None-Match"), tag) {
+			w.WriteHeader(http.StatusNotModified)
+
+			return nil
+		}
 	}
-	w.Header().Set("X-Feed-State", state)
 	w.Header().Set("Content-Type", "application/rss+xml; charset=utf-8")
-	_, err = fmt.Fprint(w, result.Body)
+	n := 0
+	if r.Method != http.MethodHead {
+		n, err = io.WriteString(w, result.Body)
+	}
+	if s.OnRSSBytes != nil {
+		s.OnRSSBytes(r.Context(), n)
+	}
 	return err
+}
+
+// Conditional GET and HEAD use weak comparison. Commas inside quoted opaque
+// tags belong to the tag, including when several header lines were supplied.
+func matchesETag(values []string, tag string) bool {
+	for _, raw := range values {
+		raw = strings.TrimSpace(raw)
+		for raw != "" {
+			raw = strings.TrimLeft(raw, " \t,")
+			if raw == "*" {
+				return true
+			}
+			raw = strings.TrimPrefix(raw, "W/")
+			if len(raw) < 2 || raw[0] != '"' {
+				break
+			}
+			end := strings.IndexByte(raw[1:], '"')
+			if end < 0 {
+				break
+			}
+			candidate := raw[:end+2]
+			raw = strings.TrimSpace(raw[end+2:])
+			if raw != "" && raw[0] != ',' {
+				break
+			}
+			if candidate == tag {
+				return true
+			}
+		}
+	}
+	return false
 }

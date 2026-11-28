@@ -28,6 +28,7 @@ type catalogueMetrics struct {
 	firstFeedReady   metric.Float64Histogram
 	firstPlayable    metric.Float64Histogram
 	recoveryInterval metric.Float64Histogram
+	rssBytes         metric.Int64Counter
 }
 
 func newCatalogueMetrics(meter metric.Meter) (catalogueMetrics, error) {
@@ -76,6 +77,10 @@ func newCatalogueMetrics(meter metric.Meter) (catalogueMetrics, error) {
 		return m, err
 	}
 	m.recoveryInterval, err = meter.Float64Histogram("catalogue_audio_recovery_interval_seconds", metric.WithDescription("Time between last observed missing audio on a released episode and its recovery."), metric.WithExplicitBucketBoundaries(60, 3600, 86400, 604800, 2592000))
+	if err != nil {
+		return m, err
+	}
+	m.rssBytes, err = meter.Int64Counter("rss_body_bytes_total", metric.WithDescription("Payload bytes written for successful RSS responses at the application."))
 	if err != nil {
 		return m, err
 	}
@@ -178,6 +183,9 @@ func (o *Observability) ObserveAudioRecoveryInterval(ctx context.Context, d time
 	o.catalogue.recoveryInterval.Record(ctx, max(0, d.Seconds()))
 }
 
+func (o *Observability) ObserveRSSBytes(ctx context.Context, bytes int) {
+	o.catalogue.rssBytes.Add(ctx, int64(bytes))
+}
 func (o *Observability) ObserveFirstPlayable(ctx context.Context, d time.Duration) {
 	o.catalogue.firstPlayable.Record(ctx, max(0, d.Seconds()))
 }

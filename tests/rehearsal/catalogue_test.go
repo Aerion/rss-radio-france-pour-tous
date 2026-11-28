@@ -284,12 +284,23 @@ func TestPublicCatalogue(t *testing.T) {
 	if _, err := pool.Exec(ctx, "UPDATE mobile_page SET listed_at=now()-interval '3 hours'"); err != nil {
 		t.Fatal(err)
 	}
-	stale := poll(path)
-	if stale.Header().Get("X-Feed-State") != "stale" || stale.Body.String() != first.Body.String() {
+	// A conditional poll must still schedule the stale head refresh.
+	stale := httptest.NewRecorder()
+	req := httptest.NewRequest("GET", path, nil)
+	req.Header.Set("If-None-Match", first.Header().Get("ETag"))
+	h.ServeHTTP(stale, req)
+	if stale.Code != 304 || stale.Header().Get("X-Feed-State") != "stale" || stale.Body.Len() != 0 {
 		t.Fatal(stale.Code)
 	}
 	deadline := time.Now().Add(4 * time.Second)
-	for !strings.Contains(poll(path).Body.String(), "page=1") {
+	for {
+		var updated bool
+		if err := pool.QueryRow(ctx, `SELECT position('page=1' in body)>0 FROM mobile_page WHERE show_id=$1 AND page=0`, serial).Scan(&updated); err != nil {
+			t.Fatal(err)
+		}
+		if updated {
+			break
+		}
 		if time.Now().After(deadline) {
 			t.Fatal("missing continuation")
 		}

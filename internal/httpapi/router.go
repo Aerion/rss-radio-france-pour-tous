@@ -22,6 +22,7 @@ type Server struct {
 	Feeds         FeedReader
 	ShowRegistry  ShowRegistry
 	PublicBaseURL string
+	OnRSSBytes    func(context.Context, int)
 	OnDelivery    func(context.Context, string)
 }
 
