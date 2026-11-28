@@ -49,7 +49,7 @@ func makeItem(ep mobileprovider.Episode, guid string) item {
 		it.GUID.PermaLink = "false"
 	}
 	if ep.FirstBroadcastDate != "" {
-		it.Description = "Première diffusion le " + ep.FirstBroadcastDate + "\n\n" + it.Description
+		it.Description = "*Première diffusion le " + ep.FirstBroadcastDate + ".*\n\n" + it.Description
 	}
 	var html bytes.Buffer
 	if goldmark.Convert([]byte(it.Description), &html) == nil {
