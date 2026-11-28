@@ -70,6 +70,10 @@ func (s *Server) handleRSS(w http.ResponseWriter, r *http.Request) error {
 		return nil
 	}
 	id = parsed.String()
+	// Preserve subscriptions using the former Charline explose les faits show ID.
+	if id == "4c3dc888-0b2a-11e3-9f7b-782bcb6744eb" {
+		id = "2fbe0b06-c904-4865-97e9-362d2e12ee3a"
+	}
 	page := 0
 	if raw := r.URL.Query().Get("page"); raw != "" {
 		n, err := strconv.ParseInt(raw, 10, 32)

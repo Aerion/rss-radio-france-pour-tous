@@ -55,10 +55,12 @@ func TestHandleRequest_Homepage(t *testing.T) {
 type responseFeed struct {
 	result mobilefeed.Result
 	ids    []string
+	pages  []int
 }
 
-func (f *responseFeed) Feed(_ context.Context, id string, _ int) (mobilefeed.Result, error) {
+func (f *responseFeed) Feed(_ context.Context, id string, page int) (mobilefeed.Result, error) {
 	f.ids = append(f.ids, id)
+	f.pages = append(f.pages, page)
 	return f.result, nil
 }
 func TestValidatorsAndCanonicalShowIdentity(t *testing.T) {
@@ -100,5 +102,31 @@ func TestValidatorsAndCanonicalShowIdentity(t *testing.T) {
 		if got != id {
 			t.Fatal(got)
 		}
+	}
+}
+
+func TestFormerCharlineSubscriptionsResolveCurrentShow(t *testing.T) {
+	const former = "4c3dc888-0b2a-11e3-9f7b-782bcb6744eb"
+	const current = "2fbe0b06-c904-4865-97e9-362d2e12ee3a"
+	for _, tc := range []struct {
+		path string
+		page int
+	}{
+		{former, 0},
+		{strings.ToUpper(former) + "?page=7", 7},
+		{current + "?page=7", 7},
+	} {
+		t.Run(tc.path, func(t *testing.T) {
+			f := &responseFeed{result: mobilefeed.Result{Body: "episode feed", State: "fresh"}}
+			h := (&Server{Feeds: f}).Routes()
+			rec := httptest.NewRecorder()
+			h.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/rss/"+tc.path, nil))
+			if rec.Code != http.StatusOK || rec.Body.String() != "episode feed" {
+				t.Fatalf("HTTP %d, body %q", rec.Code, rec.Body.String())
+			}
+			if len(f.ids) != 1 || f.ids[0] != current || f.pages[0] != tc.page {
+				t.Fatalf("feed calls for IDs %v, pages %v", f.ids, f.pages)
+			}
+		})
 	}
 }
