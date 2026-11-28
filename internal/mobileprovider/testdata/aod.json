@@ -1,0 +1,12 @@
+{
+  "sources": [
+    {
+      "url": "https://media.radiofrance-podcast.net/podcast09/13915-14.04.2011-ITEMA_24143012-2011C3372E0075-NET_CED4ED8F-63D1-49B6-B596-1AF7E89BD1D2_FC-21.mp3",
+      "preset": {
+        "name": "stereo",
+        "encoding": "MP3",
+        "bitrate": 128
+      }
+    }
+  ]
+}

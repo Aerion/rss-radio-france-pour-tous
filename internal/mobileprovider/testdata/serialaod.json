@@ -1,0 +1,20 @@
+{
+  "sources": [
+    {
+      "url": "https://media.radiofrance-podcast.net/podcast09/26830-20.07.2026-ITEMA_24601668-2026F22815E0001-NET_MFI_A6807733-632E-48CF-B85D-F02EF72ECA45-27-df26b59947310d199f4d00fddaa890a7.m4a",
+      "preset": {
+        "name": "stereo",
+        "encoding": "AAC",
+        "bitrate": 192
+      }
+    },
+    {
+      "url": "https://media.radiofrance-podcast.net/podcast09/26830-20.07.2026-ITEMA_24601668-2026F22815E0001-NET_MFI_A6807733-632E-48CF-B85D-F02EF72ECA45-22-ddbe05d66f16f8650b8b6b37699980c1.mp3",
+      "preset": {
+        "name": "stereo",
+        "encoding": "MP3",
+        "bitrate": 128
+      }
+    }
+  ]
+}

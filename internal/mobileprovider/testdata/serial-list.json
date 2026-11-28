@@ -1,0 +1,87 @@
+{
+  "type": "default",
+  "id": "562cc5e5-6b41-4b76-8d36-f71ab5b9a2e6",
+  "title": "Liste des expressions",
+  "highlights": [
+    {
+      "format": "list",
+      "items": []
+    },
+    {
+      "format": "list",
+      "items": [
+        {
+          "type": "cardSide",
+          "widget": {
+            "action": {
+              "type": "openLayout",
+              "id": "fbd920dc-4246-47ed-a673-048cfdde2c41",
+              "shimmer": {
+                "id": "expression"
+              }
+            }
+          }
+        },
+        {
+          "type": "cardSide",
+          "widget": {
+            "action": {
+              "type": "openLayout",
+              "id": "578a79f1-13f5-4dba-b90f-96b6f56f7288",
+              "shimmer": {
+                "id": "expression"
+              }
+            }
+          }
+        },
+        {
+          "type": "cardSide",
+          "widget": {
+            "action": {
+              "type": "openLayout",
+              "id": "1678bfb4-8a4c-4934-ab9a-6d4ed12e0950",
+              "shimmer": {
+                "id": "expression"
+              }
+            }
+          }
+        },
+        {
+          "type": "cardSide",
+          "widget": {
+            "action": {
+              "type": "openLayout",
+              "id": "05bcd924-5846-4d4f-ac44-c51b3fef5f7c",
+              "shimmer": {
+                "id": "expression"
+              }
+            }
+          }
+        }
+      ],
+      "metadata": {
+        "playlist": {
+          "title": "Chômage business. Pour qui travaille France Travail ?",
+          "shouldIgnoreAutoplayPreferences": true
+        }
+      }
+    },
+    {
+      "format": "list",
+      "items": [
+        {
+          "type": "cardSide",
+          "widget": {
+            "action": {
+              "type": "openLayout",
+              "id": "46dfdcdd-26e8-11e4-907f-782bcb6744eb",
+              "shimmer": {
+                "id": "concept"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "type": "default",
+  "id": "562cc5e5-6b41-4b76-8d36-f71ab5b9a2e6",
+  "title": "Chômage business. Pour qui travaille France Travail ?",
+  "header": {
+    "image": {
+      "id": "38e667a5-5958-4be5-85b5-ff1afde8dac9"
+    },
+    "navigationBar": {
+      "trailingButtons": [
+        {
+          "action": {
+            "type": "share",
+            "id": "https://www.radiofrance.fr/franceinter/podcasts/serie-chomage-business-pour-qui-travaille-france-travail"
+          }
+        }
+      ]
+    }
+  }
+}

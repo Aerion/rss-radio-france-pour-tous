@@ -1,0 +1,346 @@
+{
+  "fbd920dc-4246-47ed-a673-048cfdde2c41": {
+    "metadata": {
+      "id": "fbd920dc-4246-47ed-a673-048cfdde2c41",
+      "title": "Chômage business. Pour qui travaille France Travail ? 1/4 : Chers prestataires",
+      "squareImageId": "98e9f7da-ffdf-44f0-9d31-02dc998eeddd",
+      "releaseDate": "2026-07-20T10:00:00.000Z",
+      "duration": 1621,
+      "shareText": "https://www.radiofrance.fr/franceinter/podcasts/revelations/chers-prestataires-4866158"
+    },
+    "layout": {
+      "type": "default",
+      "id": "fbd920dc-4246-47ed-a673-048cfdde2c41",
+      "title": "Chômage business. Pour qui travaille France Travail ? 1/4 : Chers prestataires",
+      "highlights": [
+        {
+          "format": "list",
+          "items": [
+            {
+              "type": "text",
+              "widget": {
+                "label": "Dans ce premier épisode, Audrey Travère s'intéresse aux prestataires privés à qui France Travail fait appel, pour plus d'un milliard d'euros en trois ans.",
+                "style": "paragraphSubtitleLarge"
+              }
+            },
+            {
+              "type": "markdown",
+              "widget": {
+                "content": "\nTout commence par un message : sans qu'elle le sache vraiment, Mia (prénom modifié) vient d'être inscrite à une prestation d'accompagnement vers l'emploi par France Travail. Ce message est le début de cette enquête de la cellule Investigation de Radio France, qui va amener la journaliste Audrey Travère bien au-delà de ce cas particulier. Car France Travail sous-traite une grande partie de l'accompagnement des demandeurs d'emploi à des opérateurs privés, pour plus d'un milliard d'euros en trois ans. Ateliers médiocres, animateurs sans formation, chômeurs orientés vers des prestations dont ils n'ont pas besoin : le premier épisode de ce podcast révèle les coulisses d'un marché très lucratif, dont les premiers bénéficiaires ne sont pas toujours ceux qu'on croit."
+              }
+            },
+            {
+              "type": "markdown",
+              "widget": {
+                "content": "Précisons qu'Actual Group a racheté Retravailler Est Grand Paris en 2023. Le réseau associatif Retravailler, lui, n'est pas lié à l'entreprise Actual Group."
+              }
+            },
+            {
+              "type": "markdown",
+              "widget": {
+                "content": "**“Chômage Business : Pour qui travaille France Travail ?”** est un podcast de la cellule investigation de Radio France, écrit par Audrey Travère. Rédaction en chef : Benoît Collombat. Réalisation : Christophe Imbert."
+              }
+            },
+            {
+              "type": "markdown",
+              "widget": {
+                "content": "[Lire les réponse d’Aksis aux questions de la cellule investigation de Radio France](https://www.calameo.com/account/private/read/#code-0062964528f4061c46c35)\n"
+              }
+            },
+            {
+              "type": "text",
+              "widget": {
+                "label": "Crédits photo image à la une : Nicolas DEWIT - Cellule investigation, Radio France",
+                "action": null,
+                "style": "paragraphText"
+              }
+            }
+          ]
+        },
+        {
+          "format": "slider",
+          "items": []
+        },
+        {
+          "format": "list",
+          "items": []
+        }
+      ]
+    },
+    "aod": {
+      "sources": [
+        {
+          "url": "https://media.radiofrance-podcast.net/podcast09/26830-20.07.2026-ITEMA_24601668-2026F22815E0001-NET_MFI_A6807733-632E-48CF-B85D-F02EF72ECA45-27-df26b59947310d199f4d00fddaa890a7.m4a",
+          "preset": {
+            "name": "stereo",
+            "encoding": "AAC",
+            "bitrate": 192
+          }
+        },
+        {
+          "url": "https://media.radiofrance-podcast.net/podcast09/26830-20.07.2026-ITEMA_24601668-2026F22815E0001-NET_MFI_A6807733-632E-48CF-B85D-F02EF72ECA45-22-ddbe05d66f16f8650b8b6b37699980c1.mp3",
+          "preset": {
+            "name": "stereo",
+            "encoding": "MP3",
+            "bitrate": 128
+          }
+        }
+      ]
+    },
+    "probe": {
+      "type": "audio/mp4",
+      "range": "bytes 0-511/39226600",
+      "status": 206,
+      "prefixHex": "0000001c667479704d344120000002004d34412069736f6d69736f320004d7bd"
+    }
+  },
+  "578a79f1-13f5-4dba-b90f-96b6f56f7288": {
+    "metadata": {
+      "id": "578a79f1-13f5-4dba-b90f-96b6f56f7288",
+      "title": "Chômage business. Pour qui travaille France Travail ? 2/4 : À contre-emploi",
+      "squareImageId": "24543f2c-f214-4b53-8725-431f607377cf",
+      "releaseDate": "2026-07-20T10:01:00.000Z",
+      "duration": 1360,
+      "shareText": "https://www.radiofrance.fr/franceinter/podcasts/revelations/a-contre-emploi-4189633"
+    },
+    "layout": {
+      "type": "default",
+      "id": "578a79f1-13f5-4dba-b90f-96b6f56f7288",
+      "title": "Chômage business. Pour qui travaille France Travail ? 2/4 : À contre-emploi",
+      "highlights": [
+        {
+          "format": "list",
+          "items": [
+            {
+              "type": "text",
+              "widget": {
+                "label": "Dans ce second épisode, Audrey Travère explore comment certaines entreprises dévoient un dispositif de retour à l'emploi pour faire travailler des chômeurs payés en dessous du SMIC, sans embauche à la clef.",
+                "style": "paragraphSubtitleLarge"
+              }
+            },
+            {
+              "type": "markdown",
+              "widget": {
+                "content": "\nEn tirant le fil de sa première enquête, Audrey Travère tombe sur un dispositif méconnu : la Préparation opérationnelle à l'emploi individuelle (POEI), censée former les chômeurs avant de les embaucher. Sur le papier, tout le monde y gagne. Mais dans les faits, certaines entreprises détournent l'esprit de ce dispositif en faisant appel à des chômeurs qui travaillent comme des salariés, payés en dessous du SMIC, sans embauche à la clef. Dans les aéroports en région parisienne, à Bordeaux ou à Nantes, Audrey Travère remonte le fil d'un montage, dans certains cas frauduleux, qui continue de prospérer... Sous les yeux de France Travail."
+              }
+            },
+            {
+              "type": "markdown",
+              "widget": {
+                "content": "**“Chômage Business : Pour qui travaille France Travail ?”** est un podcast de la cellule investigation de Radio France, écrit par Audrey Travère. Rédaction en chef : Benoît Collombat. Réalisation : Christophe Imbert.\n"
+              }
+            },
+            {
+              "type": "text",
+              "widget": {
+                "label": "Crédits photo image à la une : Nicolas DEWIT - Cellule investigation, Radio France",
+                "action": null,
+                "style": "paragraphText"
+              }
+            }
+          ]
+        },
+        {
+          "format": "slider",
+          "items": []
+        },
+        {
+          "format": "list",
+          "items": []
+        }
+      ]
+    },
+    "aod": {
+      "sources": [
+        {
+          "url": "https://media.radiofrance-podcast.net/podcast09/26830-20.07.2026-ITEMA_24601668-2026F22815E0002-NET_MFI_00AD3736-3BCA-4982-B1B6-E15377B45786-27-9400ce74b7570f49e4d2fd96dc773840.m4a",
+          "preset": {
+            "name": "stereo",
+            "encoding": "AAC",
+            "bitrate": 192
+          }
+        },
+        {
+          "url": "https://media.radiofrance-podcast.net/podcast09/26830-20.07.2026-ITEMA_24601668-2026F22815E0002-NET_MFI_00AD3736-3BCA-4982-B1B6-E15377B45786-22-a9987bff6392e348b3d2f5267adec622.mp3",
+          "preset": {
+            "name": "stereo",
+            "encoding": "MP3",
+            "bitrate": 128
+          }
+        }
+      ]
+    },
+    "probe": {
+      "type": "audio/mp4",
+      "range": "bytes 0-511/32910279",
+      "status": 206,
+      "prefixHex": "0000001c667479704d344120000002004d34412069736f6d69736f3200041895"
+    }
+  },
+  "1678bfb4-8a4c-4934-ab9a-6d4ed12e0950": {
+    "metadata": {
+      "id": "1678bfb4-8a4c-4934-ab9a-6d4ed12e0950",
+      "title": "Chômage business. Pour qui travaille France Travail ? 3/4 : Dans l’œil de l’IA",
+      "squareImageId": "60dab137-cbd6-45d7-9aba-331a6555faec",
+      "releaseDate": "2026-07-20T10:02:00.000Z",
+      "duration": 1545,
+      "shareText": "https://www.radiofrance.fr/franceinter/podcasts/revelations/dans-l-oeil-de-l-ia-8093741"
+    },
+    "layout": {
+      "type": "default",
+      "id": "1678bfb4-8a4c-4934-ab9a-6d4ed12e0950",
+      "title": "Chômage business. Pour qui travaille France Travail ? 3/4 : Dans l’œil de l’IA",
+      "highlights": [
+        {
+          "format": "list",
+          "items": [
+            {
+              "type": "text",
+              "widget": {
+                "label": "Dans ce troisième épisode, Audrey Travère dévoile les mécanismes d'un algorithme de profilage des demandeurs d'emplois. L'idée, déterminer quels sont les chômeurs qui cherchent bien du travail et ceux qui le ne ferait pas assez.",
+                "style": "paragraphSubtitleLarge"
+              }
+            },
+            {
+              "type": "markdown",
+              "widget": {
+                "content": "\nAu détour d'une conversation avec un agent de contrôle de France Travail, Audrey Travère apprend que l'organisme teste un algorithme de profilage des demandeurs d’emploi. Son but ? Déterminer quels sont les chômeurs qui cherchent bien du travail et ceux qui le ne ferait pas assez. Un document confidentiel, obtenu grâce à la [Quadrature du Net](https://www.laquadrature.net/2026/07/20/france-travail-deploie-un-outil-de-profilage-algorithmique-a-des-fins-de-controle/), lui permet d'en dévoiler les mécanismes... Et les failles. Car cet algorithme, comme d'autres avant lui, risque de cibler en priorité les profils les plus précaires pour qui un contrôle – et une éventuelle sanction financière – serait critique. Dans ce troisième épisode, Audrey Travère lève le voile sur les implications potentielles de cette expérimentation, dont France Travail ne parle pas publiquement."
+              }
+            },
+            {
+              "type": "markdown",
+              "widget": {
+                "content": "**“Chômage Business : Pour qui travaille France Travail ?”** est un podcast de la cellule investigation de Radio France, écrit par Audrey Travère. Rédaction en chef : Benoît Collombat. Réalisation : Christophe Imbert.\n"
+              }
+            },
+            {
+              "type": "text",
+              "widget": {
+                "label": "Crédits photo image à la une : Nicolas DEWIT - Cellule investigation, Radio France",
+                "action": null,
+                "style": "paragraphText"
+              }
+            }
+          ]
+        },
+        {
+          "format": "slider",
+          "items": []
+        },
+        {
+          "format": "list",
+          "items": []
+        }
+      ]
+    },
+    "aod": {
+      "sources": [
+        {
+          "url": "https://media.radiofrance-podcast.net/podcast09/26830-20.07.2026-ITEMA_24601668-2026F22815E0003-NET_MFI_116CEA88-4BF5-4459-86A6-30912EE80D5C-27-a5bc8cf0d7482a179d45096409dc8c53.m4a",
+          "preset": {
+            "name": "stereo",
+            "encoding": "AAC",
+            "bitrate": 192
+          }
+        },
+        {
+          "url": "https://media.radiofrance-podcast.net/podcast09/26830-20.07.2026-ITEMA_24601668-2026F22815E0003-NET_MFI_116CEA88-4BF5-4459-86A6-30912EE80D5C-22-35a5305cc4c8dea4a4dcea93d0d96abc.mp3",
+          "preset": {
+            "name": "stereo",
+            "encoding": "MP3",
+            "bitrate": 128
+          }
+        }
+      ]
+    },
+    "probe": {
+      "type": "audio/mp4",
+      "range": "bytes 0-511/37394870",
+      "status": 206,
+      "prefixHex": "0000001c667479704d344120000002004d34412069736f6d69736f320004a083"
+    }
+  },
+  "05bcd924-5846-4d4f-ac44-c51b3fef5f7c": {
+    "metadata": {
+      "id": "05bcd924-5846-4d4f-ac44-c51b3fef5f7c",
+      "title": "Chômage business. Pour qui travaille France Travail ? 4/4 : On rembobine avec France Travail ",
+      "squareImageId": "67151895-596e-475a-a6bb-ba7c0fa087dd",
+      "releaseDate": "2026-07-20T10:03:00.000Z",
+      "duration": 1591,
+      "shareText": "https://www.radiofrance.fr/franceinter/podcasts/revelations/on-rembobine-avec-france-travail-3881708"
+    },
+    "layout": {
+      "type": "default",
+      "id": "05bcd924-5846-4d4f-ac44-c51b3fef5f7c",
+      "title": "Chômage business. Pour qui travaille France Travail ? 4/4 : On rembobine avec France Travail ",
+      "highlights": [
+        {
+          "format": "list",
+          "items": [
+            {
+              "type": "text",
+              "widget": {
+                "label": "Dans ce quatrième et dernier épisode, Audrey Travère interroge ceux qui décident chez France Travail : son directeur général, Thibaut Guilluy et Sylvain Poirier, son responsable IA.",
+                "style": "paragraphSubtitleLarge"
+              }
+            },
+            {
+              "type": "markdown",
+              "widget": {
+                "content": "\nIl est désormais temps d’avoir des réponses. Ou au moins, de poser les questions. Audrey Travère boucle l’enquête et interroge ceux qui décident chez France Travail : son directeur général, Thibaut Guilluy et Sylvain Poirier, son responsable IA. Face aux témoignages, aux documents internes et aux failles révélées par cette enquête de la cellule investigation de Radio France, que répondent-ils ? Dans ce quatrième et dernier épisode, la journaliste tente de répondre à la question qui traverse ce podcast : pour qui travaille France Travail ?"
+              }
+            },
+            {
+              "type": "markdown",
+              "widget": {
+                "content": "**“Chômage Business : Pour qui travaille France Travail ?”** est un podcast de la cellule investigation de Radio France, écrit par Audrey Travère. Rédaction en chef : Benoît Collombat. Réalisation : Christophe Imbert.\n"
+              }
+            },
+            {
+              "type": "text",
+              "widget": {
+                "label": "Crédits photo image à la une : Nicolas DEWIT - Cellule investigation, Radio France",
+                "action": null,
+                "style": "paragraphText"
+              }
+            }
+          ]
+        },
+        {
+          "format": "slider",
+          "items": []
+        },
+        {
+          "format": "list",
+          "items": []
+        }
+      ]
+    },
+    "aod": {
+      "sources": [
+        {
+          "url": "https://media.radiofrance-podcast.net/podcast09/26830-20.07.2026-ITEMA_24601668-2026F22815E0004-NET_MFI_2E5541E1-5174-4990-8A9D-5F4C66D3C90E-27-84e4233755886abb4ae7cb68ca9e9be8.m4a",
+          "preset": {
+            "name": "stereo",
+            "encoding": "AAC",
+            "bitrate": 192
+          }
+        },
+        {
+          "url": "https://media.radiofrance-podcast.net/podcast09/26830-20.07.2026-ITEMA_24601668-2026F22815E0004-NET_MFI_2E5541E1-5174-4990-8A9D-5F4C66D3C90E-22-7b0f5fdf23a91ef6907b31b1af3f68af.mp3",
+          "preset": {
+            "name": "stereo",
+            "encoding": "MP3",
+            "bitrate": 128
+          }
+        }
+      ]
+    },
+    "probe": {
+      "type": "audio/mp4",
+      "range": "bytes 0-511/38502788",
+      "status": 206,
+      "prefixHex": "0000001c667479704d344120000002004d34412069736f6d69736f320004c271"
+    }
+  }
+}

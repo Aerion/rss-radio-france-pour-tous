@@ -1,0 +1,38 @@
+{
+  "type": "default",
+  "id": "562cc5e5-6b41-4b76-8d36-f71ab5b9a2e6",
+  "title": "Chômage business. Pour qui travaille France Travail ?",
+  "highlights": [
+    {
+      "format": "list",
+      "items": [
+        {
+          "type": "text",
+          "widget": {
+            "style": "paragraphText",
+            "label": "Dans ce podcast en 4 épisodes de la cellule investigation de Radio France, Audrey Travère raconte cette enquête et ses coulisses : les documents internes obtenus, les experts interrogés, les sources qui parlent, celles qui ne parlent pas... Et pose une question : pour qui travaille France Travail ?",
+            "action": null
+          }
+        },
+        {
+          "type": "markdown",
+          "widget": {
+            "content": "\nCette enquête commence par un message vocal. Celui d'une amie de la journaliste Audrey Travère, qui vient de recevoir un mail étrange de sa conseillère France Travail : elle a été inscrite à une prestation d’accompagnement sans être prévenue. Un détail, en apparence. Mais en tirant le fil de cette histoire, la journaliste tombe sur un sujet beaucoup plus large et inquiétant : un milliard d’euros versés en trois ans à des sous-traitants de France Travail pour des prestations aux résultats discutables, des entreprises qui détournent des dispositifs de retour à l’emploi pour bénéficier d’une main d’œuvre à moindre coût et un algorithme expérimental – jusqu'ici confidentiel – conçu pour choisir les chômeurs à contrôler."
+          }
+        },
+        {
+          "type": "markdown",
+          "widget": {
+            "content": "Dans ce podcast en 4 épisodes de la cellule Investigation de Radio France, Audrey Travère raconte cette enquête et ses coulisses : les documents internes obtenus, les experts interrogés, les sources qui parlent et celles qui ne parlent pas... Et pose une question : pour qui travaille France Travail ?"
+          }
+        },
+        {
+          "type": "markdown",
+          "widget": {
+            "content": "**“Chômage Business : Pour qui travaille France Travail ?”** est un podcast de la cellule investigation de Radio France, écrit par Audrey Travère. Rédaction en chef : Benoît Collombat. Réalisation : Christophe Imbert.\n"
+          }
+        }
+      ]
+    }
+  ]
+}
