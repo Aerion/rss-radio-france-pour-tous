@@ -219,7 +219,7 @@ func (e *Engine) preview(ctx context.Context, k pageKey) (Result, error) {
 	if err = e.sealCached(ctx, rows); err != nil {
 		return Result{}, err
 	}
-	items, _ := itemsFrom(rows)
+	items, _ := itemsFrom(k.id, rows)
 	show.Description = "Ce flux est en cours de préparation. Actualisez-le dans une minute.\n\n" + show.Description
 	if len(items) == 0 {
 		e.event(ctx, "empty_preview", 1)
@@ -257,6 +257,9 @@ func (e *Engine) build(ctx context.Context, j *job) (Result, error) {
 	}
 	var missing []int
 	for i, r := range rows {
+		if excludedEdition(k.id, r.details) {
+			continue
+		}
 		if r.details.URL != "" {
 			e.markPlayable(ctx, j)
 		}
@@ -278,7 +281,7 @@ func (e *Engine) build(ctx context.Context, j *job) (Result, error) {
 				return nil
 			}
 			rows[i] = row
-			if row.details.URL != "" {
+			if row.details.URL != "" && !excludedEdition(k.id, row.details) {
 				e.markPlayable(ctx, j)
 			}
 			e.event(ctx, "episode_fetched", 1)
@@ -306,7 +309,7 @@ func (e *Engine) build(ctx context.Context, j *job) (Result, error) {
 	if err = e.sealCached(ctx, rows); err != nil {
 		return Result{}, err
 	}
-	items, earliest := itemsFrom(rows)
+	items, earliest := itemsFrom(k.id, rows)
 	body, err := render(show, items, e.nextLink(k, list.Next))
 	if err != nil {
 		return Result{}, err

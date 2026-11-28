@@ -138,11 +138,11 @@ func (e *Engine) fill(ctx context.Context, r episodeRow, deferDescription bool) 
 	return v.(episodeRow), nil
 }
 
-func itemsFrom(rows []episodeRow) ([]item, *time.Time) {
+func itemsFrom(showID string, rows []episodeRow) ([]item, *time.Time) {
 	var items []item
 	var earliest *time.Time
 	for _, r := range rows {
-		if r.checked == nil {
+		if r.checked == nil || excludedEdition(showID, r.details) {
 			continue
 		}
 		if r.details.URL != "" {
