@@ -10,12 +10,15 @@ import (
 	"time"
 )
 
-// Publish only HTTPS enclosures on Radio France media hosts.
+// Transistor advertises partner-hosted recordings as well as Radio France files.
+// Podcast clients fetch these URLs directly.
 func mediaURL(u *url.URL) bool {
-	if u == nil || u.User != nil || u.Scheme != "https" || u.Port() != "" {
-		return false
-	}
-	host := strings.ToLower(u.Hostname())
+	return u != nil && u.Scheme == "https" && u.User == nil && u.Hostname() != "" && u.Port() == "" && !strings.HasSuffix(u.Host, ":")
+}
+
+// Only Radio France CDN filenames can identify an existing Radio France wrapper.
+func radioFranceMediaHost(host string) bool {
+	host = strings.ToLower(host)
 	for _, domain := range []string{"radiofrance-podcast.net", "radiofrance.fr", "radiofrance-podcast.fr"} {
 		if host == domain || strings.HasSuffix(host, "."+domain) {
 			return true
@@ -66,7 +69,7 @@ func preferPublicURL(variants []source, preferred string) []source {
 	}
 	for _, v := range variants {
 		u, err := url.Parse(v.URL)
-		if err == nil && mediaURL(u) && path.Base(original.Path) == path.Base(u.Path) {
+		if err == nil && mediaURL(u) && radioFranceMediaHost(u.Hostname()) && path.Base(original.Path) == path.Base(u.Path) {
 			return append([]source{{URL: preferred}}, variants...)
 		}
 	}

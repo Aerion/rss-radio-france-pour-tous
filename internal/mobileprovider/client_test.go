@@ -283,6 +283,37 @@ func TestPreservePublishedDownloadRedirect(t *testing.T) {
 	if got := preferPublicURL(variants.Sources, proxy+"-replaced"); len(got) != 1 {
 		t.Fatal(got)
 	}
+	partner := "https://audio.partner.example/" + filename
+	if got := preferPublicURL([]source{{URL: partner}}, proxy); len(got) != 1 || got[0].URL != partner {
+		t.Fatal(got)
+	}
+}
+
+func TestPartnerRecording(t *testing.T) {
+	const partner = "https://audio.partner.example/episode.mp3?edition=1"
+	for _, endpoint := range []string{"aod", "download"} {
+		t.Run(endpoint, func(t *testing.T) {
+			c := client(func(r *http.Request) (*http.Response, error) {
+				if r.URL.Host != "api.radiofrance.fr" {
+					t.Fatalf("unexpected media fetch %v", r.URL)
+				}
+				if Endpoint(r) == endpoint {
+					return response(200, []byte(`{"sources":[
+						{"url":"http://audio.partner.example/file.mp3"},
+						{"url":"https:///file.mp3"},
+						{"url":"https://user@audio.partner.example/file.mp3"},
+						{"url":"https://audio.partner.example:8080/file.mp3"},
+						{"url":"https://audio.partner.example/file.txt"},
+						{"url":"`+partner+`"}]}`)), nil
+				}
+				return response(200, []byte(`{"sources":[]}`)), nil
+			})
+			ep, err := c.recording(t.Context(), archiveID)
+			if err != nil || ep.URL != partner || ep.MIME != "audio/mpeg" {
+				t.Fatal(ep, err)
+			}
+		})
+	}
 }
 
 func TestExplicitEmptyPlaylist(t *testing.T) {
