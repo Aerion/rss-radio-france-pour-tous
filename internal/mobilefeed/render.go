@@ -27,6 +27,20 @@ type image struct {
 	Href string `xml:"href,attr"`
 }
 
+func feedImage(href string) *image {
+	if href == "" {
+		return nil
+	}
+	u, err := url.Parse(href)
+	if err != nil {
+		return nil
+	}
+	query := u.Query()
+	query.Set("webp", "false")
+	u.RawQuery = query.Encode()
+	return &image{Href: u.String()}
+}
+
 type guidValue struct {
 	Value     string `xml:",chardata"`
 	PermaLink string `xml:"isPermaLink,attr,omitempty"`
@@ -58,9 +72,7 @@ func makeItem(ep mobileprovider.Episode, guid string) item {
 	if ep.Duration > 0 {
 		it.Duration = fmt.Sprintf("%02d:%02d:%02d", ep.Duration/3600, (ep.Duration/60)%60, ep.Duration%60)
 	}
-	if ep.ImageURL != "" {
-		it.Image = &image{ep.ImageURL}
-	}
+	it.Image = feedImage(ep.ImageURL)
 	return it
 }
 
@@ -78,9 +90,7 @@ func render(show mobileprovider.Show, items []item, next string) (string, error)
 	if next != "" {
 		ch.Next = &link{Href: next, Rel: "next"}
 	}
-	if show.ImageURL != "" {
-		ch.Image = &image{show.ImageURL}
-	}
+	ch.Image = feedImage(show.ImageURL)
 	doc := struct {
 		XMLName xml.Name `xml:"rss"`
 		Version string   `xml:"version,attr"`
