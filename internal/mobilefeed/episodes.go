@@ -168,8 +168,32 @@ func (e *Engine) sealCached(ctx context.Context, rows []episodeRow) error {
 	if len(ids) == 0 {
 		return nil
 	}
-	_, err := e.pool.Exec(ctx, `INSERT INTO mobile_identity(episode_id,guid,published,enclosure_url)
+	claimed, err := e.pool.Query(ctx, `INSERT INTO mobile_identity(episode_id,guid,published,enclosure_url)
  SELECT id,guid,true,url FROM unnest($1::text[],$2::text[],$3::text[]) x(id,guid,url) ORDER BY id
- ON CONFLICT(episode_id) DO UPDATE SET published=true,enclosure_url=excluded.enclosure_url WHERE mobile_identity.enclosure_url=''`, ids, guids, urls)
-	return err
+ ON CONFLICT(episode_id) DO UPDATE SET published=true,
+ enclosure_url=coalesce(nullif(mobile_identity.enclosure_url,''),excluded.enclosure_url)
+ RETURNING episode_id,guid`, ids, guids, urls)
+	if err != nil {
+		return err
+	}
+	defer claimed.Close()
+	// Render the committed identity even when a concurrent refresh or a shared
+	// historical recording changed the candidate selected by episodeRows.
+	assigned := make(map[string]string, len(ids))
+	for claimed.Next() {
+		var id, guid string
+		if err := claimed.Scan(&id, &guid); err != nil {
+			return err
+		}
+		assigned[id] = guid
+	}
+	if err := claimed.Err(); err != nil {
+		return err
+	}
+	for i := range rows {
+		if guid, ok := assigned[rows[i].id]; ok {
+			rows[i].guid = guid
+		}
+	}
+	return nil
 }
